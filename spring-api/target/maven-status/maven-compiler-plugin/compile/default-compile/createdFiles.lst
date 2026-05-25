@@ -1,0 +1,13 @@
+com\devpath\api\model\Product.class
+com\devpath\api\repository\ProductRepository.class
+com\devpath\api\DevPathApiApplication.class
+com\devpath\api\dto\ProductRequest.class
+com\devpath\api\dto\ApiResponse$ApiResponseBuilder.class
+com\devpath\api\exception\GlobalExceptionHandler.class
+com\devpath\api\config\CorsConfig.class
+com\devpath\api\service\ProductService.class
+com\devpath\api\controller\ProductController.class
+com\devpath\api\config\OpenApiConfig.class
+com\devpath\api\model\Product$ProductBuilder.class
+com\devpath\api\dto\ApiResponse.class
+com\devpath\api\controller\HealthController.class

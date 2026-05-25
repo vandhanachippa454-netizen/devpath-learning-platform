@@ -1,0 +1,56 @@
+version: "3.9"
+
+# DevPath Learning Platform — one command to start everything:
+#   docker-compose up
+#
+# First run: ~3-5 min (downloads images, installs deps, builds Spring Boot)
+# Subsequent runs: ~20 seconds
+
+services:
+
+  # ── React Frontend (Dev server with hot-reload) ─────────────────
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: devpath-frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules        # keep container node_modules isolated
+    environment:
+      HOST: "0.0.0.0"            # bind to all interfaces inside container
+      PORT: "3000"
+      BROWSER: "none"            # don't open browser inside container
+      CHOKIDAR_USEPOLLING: "true" # needed for file watching in Docker on Windows/Mac
+      WATCHPACK_POLLING: "true"
+    stdin_open: true             # keep process alive (same as -it)
+    depends_on:
+      - api
+    networks:
+      - devpath-net
+
+  # ── Spring Boot API ────────────────────────────────────────────
+  api:
+    build:
+      context: ./spring-api
+      dockerfile: Dockerfile
+    container_name: devpath-api
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: "docker"
+      SERVER_PORT: "8080"
+    networks:
+      - devpath-net
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8080/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+networks:
+  devpath-net:
+    driver: bridge

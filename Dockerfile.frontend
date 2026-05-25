@@ -1,0 +1,16 @@
+# DevPath React Frontend — Development container
+FROM node:21-alpine
+
+WORKDIR /app
+
+# Install deps first (cached layer — only re-runs when package.json changes)
+COPY package*.json ./
+RUN npm install
+
+# Copy source (overridden by volume mount in docker-compose for hot reload)
+COPY . .
+
+EXPOSE 3000
+
+# react-scripts start reads HOST/PORT/BROWSER from environment
+CMD ["npm", "start"]

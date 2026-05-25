@@ -1,0 +1,29 @@
+{
+  // Java — tell the Language Server that spring-api/ is a Maven project
+  "java.import.maven.enabled": true,
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.project.sourcePaths": [
+    "spring-api/src/main/java",
+    "spring-api/src/test/java"
+  ],
+  "java.project.outputPath": "spring-api/target/classes",
+
+  // Exclude build artefacts from file explorer and search
+  "files.exclude": {
+    "spring-api/target": true,
+    "node_modules": true,
+    "build": true
+  },
+  "search.exclude": {
+    "spring-api/target/**": true,
+    "node_modules/**": true,
+    "build/**": true
+  },
+
+  // Tailwind IntelliSense
+  "tailwindCSS.includeLanguages": { "javascript": "javascript", "html": "HTML" },
+  "editor.quickSuggestions": {
+    "strings": true
+  },
+  "java.compile.nullAnalysis.mode": "automatic"
+}
